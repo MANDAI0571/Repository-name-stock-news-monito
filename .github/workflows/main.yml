@@ -1,0 +1,14 @@
+name: Stock News Monitor
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 22 * * 0-4'
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send test message
+        run: echo "株ニュース監視システムのテスト実行OK"
