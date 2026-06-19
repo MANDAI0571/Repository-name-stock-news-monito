@@ -10,5 +10,28 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Send test message
-        run: echo "株ニュース監視システムのテスト実行OK"
+      - name: Send Gmail test
+        run: |
+          python - << 'PY'
+          import smtplib
+          from email.mime.text import MIMEText
+          import os
+
+          gmail = os.environ["GMAIL_ADDRESS"]
+          password = os.environ["GMAIL_APP_PASSWORD"]
+
+          subject = "株ニュース監視システム テスト通知"
+          body = "GitHub ActionsからGmail通知のテスト成功です。"
+
+          msg = MIMEText(body, "plain", "utf-8")
+          msg["Subject"] = subject
+          msg["From"] = gmail
+          msg["To"] = gmail
+
+          with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
+              server.login(gmail, password)
+              server.send_message(msg)
+          PY
+        env:
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
